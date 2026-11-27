@@ -41,15 +41,19 @@ const CONFIG = {
       unlock: { icon: "calendar-heart", label: "Дата вылета", value: "28 декабря, понедельник" } },
     { q: "Как ты была подписана у меня в первый год отношений?", hint: "Подсказка: вспомни мультик про Лунтика",
       hashes: ["955adc538b0227f53a853b54","7e549c0bc4c55dcd824f27c3","4bc46e77f5007eaf2c7ba461","6dab007c467bf784524a47b1","abb6a5621838de724d5418e6","3aaa5867382ea1af8d2361c1"],
+      opensAt: "2026-12-07T10:00:00+05:00", opensText: "7 декабря в 10:00",
       unlock: { icon: "clock", label: "Время посадки", value: "16:30, на закате" } },
     { q: "Где мы прогуливали пары?", hint: "Подсказка: гуляли и кушали мороженое там",
       hashes: ["eb7a1f9132c825b045f6fda2","748f5839d9fd87fb085a538d","7de4cfa7f611e9a9ff231e42","1cc60581ba6958fe2213e10b"],
+      opensAt: "2026-12-14T10:00:00+05:00", opensText: "14 декабря в 10:00",
       unlock: { icon: "suitcase-rolling", label: "Багаж", value: "Купальник, банная шапка, тёплая одежда, пижама" } },
     { q: "Где мы первый раз поцеловались?", hint: "Подсказка: я думаю, ты помнишь, тут без подсказок)",
       hashes: ["237a88d1b8d636c40f212c85","b963296f819fb9ad07f16ea2","95787971e07b10e0e70ab25f","e88679a2782624c5aceef736","280860d54a33941d1c38acda","334265947d54662de6886666","3bdaa1a608cfb63ee027f731"],
+      opensAt: "2026-12-21T10:00:00+05:00", opensText: "21 декабря в 10:00",
       unlock: { icon: "moon-stars", label: "На борту", value: "Баня, горячий чан под звёздами, шашлык от капитана" } },
     { q: "Где было наше первое свидание?", hint: "Подсказка: после этого я тебе предложил встречаться по телефону)",
       hashes: ["ebbbc302e8f99df751a953c5","4c576d0d891539c0b23b661a","1cf1deb5d8606982c5ffb55e","c55a06495cd786200fdb1fb6","53d8b93348d3db1b1276ae28","879db2f6d05ca2e280240fd5","2dc497390c68acc8550ea0b2","285e1c2499aa01e9502586c3","d1c07d01f607f0e881e4feb2","906474065f9cc1fb8b6b2c28","bab06c25ec4e8dbfe17316de","6c977316b9a173b6ce3b603e","0c60d0e50ebac6024b5c6247","b74fd75414b97998fd1338c6"],
+      opensAt: "2026-12-26T10:00:00+05:00", opensText: "26 декабря в 10:00",
       unlock: { icon: "map-pin", label: "Терминал", value: "Откроется в посадочном талоне" } }
   ],
 
@@ -162,6 +166,13 @@ body{min-height:100dvh;color:var(--ink);font:400 16px/1.5 Manrope,system-ui,sans
 .msg .ph{font-size:18px;flex:none;margin-top:2px}
 .shake{animation:shake .42s}
 @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.wait{margin-top:4px}
+.wait-when{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--ink-2);margin-bottom:12px}
+.wait-when .ph{font-size:22px;color:var(--gold)}
+.wait-when b{color:var(--gold);font-weight:700}
+.wait .countdown{margin:0 0 14px}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid rgba(232,195,138,.5);box-shadow:none}
+.btn.ghost:hover{background:rgba(232,195,138,.08)}
 .unlocked{width:min(92vw,440px);margin-top:14px;display:grid;gap:8px}
 .chip{display:flex;align-items:center;gap:14px;background:rgba(232,195,138,.07);border:1px dashed rgba(232,195,138,.38);border-radius:var(--radius);padding:12px 14px;animation:rise .55s var(--ease) both}
 .chip .ico{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(232,195,138,.14);color:var(--gold);font-size:22px}
@@ -303,6 +314,17 @@ footer{position:relative;z-index:2;text-align:center;color:#6b7488;font-size:13p
       <div class="row"><button class="btn block" id="check" type="submit">Проверить <i class="ph ph-seal-check" aria-hidden="true"></i></button></div>
     </form>
     <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <div class="wait" id="wait" hidden>
+      <div class="wait-when"><i class="ph ph-lock-simple" aria-hidden="true"></i><span>Откроется <b id="waitWhen"></b></span></div>
+      <div class="countdown" role="timer" aria-label="Время до следующего вопроса">
+        <div><b id="wD">0</b><small>дней</small></div>
+        <div><b id="wH">0</b><small>часов</small></div>
+        <div><b id="wM">00</b><small>минут</small></div>
+        <div><b id="wS">00</b><small>секунд</small></div>
+      </div>
+      <button class="btn block ghost" id="remind" type="button">Напомнить мне <i class="ph ph-bell-ringing" aria-hidden="true"></i></button>
+      <p class="muted" style="margin-top:10px;text-align:center">Капитан тоже напишет в Telegram, когда откроется вопрос</p>
+    </div>
   </div>
   <div class="unlocked" id="unlocked" aria-label="Открытые детали рейса"></div>
 </section>
@@ -440,7 +462,21 @@ footer{position:relative;z-index:2;text-align:center;color:#6b7488;font-size:13p
 
   /* ACT 2: questions */
   const norm = s => s.toLowerCase().replace(/ё/g,"е").replace(/[.,!?;:"'«»()\-–—]/g," ").replace(/\s+/g," ").trim();
-  let wrong = 0;
+  let wrong = 0, waitTimer;
+  // напоминания в календарь телефона: по одному событию на каждый закрытый вопрос и на день вылета
+  function downloadIcs(){
+    const stamp = d => new Date(d).toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+    const ev = (id, start, title, text) => ["BEGIN:VEVENT", `UID:${id}@flight-6yrs`, `DTSTAMP:${stamp(Date.now())}`, `DTSTART:${stamp(start)}`,
+      `DTEND:${stamp(new Date(start).getTime() + 15*60e3)}`, `SUMMARY:${title}`, `DESCRIPTION:${text} ${location.origin + location.pathname}`, `URL:${location.origin + location.pathname}`,
+      "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${title}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT"];
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Kapitan Airlines//6YRS//RU", "CALSCALE:GREGORIAN"];
+    CONFIG.questions.forEach((q, i) => { if (q.opensAt && i >= state.q && Date.now() < new Date(q.opensAt).getTime())
+      lines.push(...ev("q" + (i+1), q.opensAt, `✈️ Рейс 6YRS: открылся вопрос ${i+1}`, "Капитан ждёт ответа на досмотре.")); });
+    lines.push(...ev("flight", CONFIG.flightDate, "✈️ Посадка на рейс 6YRS", "Время посадки. Капитан ждёт ❤️"), "END:VCALENDAR");
+    const url = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" }));
+    const a = document.createElement("a"); a.href = url; a.download = "reys-6yrs.ics"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000); toast("Добавь события в календарь — телефон напомнит");
+  }
   const setMsg = (text, ok) => { const m = $("#msg"); m.className = "msg" + (ok ? " ok" : "");
     m.innerHTML = text ? `<i class="ph ${ok ? "ph-check-circle" : "ph-warning-circle"}" aria-hidden="true"></i><span>${esc(text)}</span>` : ""; };
   function renderQ(first){
@@ -451,6 +487,21 @@ footer{position:relative;z-index:2;text-align:center;color:#6b7488;font-size:13p
     if (state.q >= qs.length){
       $("#qNum").textContent = `${qs.length}/${qs.length}`; $("#qText").innerHTML = `<span class="printing"><i class="ph ph-airplane-tilt" aria-hidden="true"></i>Досмотр пройден. Печатаем посадочный талон…</span>`;
       $("#qForm").style.display = "none"; setMsg(""); setTimeout(() => show(3), 1800); return; }
+    const q = qs[state.q], opens = q.opensAt ? new Date(q.opensAt).getTime() : 0;
+    clearInterval(waitTimer);
+    if (!params.has("preview") && Date.now() < opens){
+      // следующий вопрос ещё не открыт — показываем ожидание
+      $("#qForm").style.display = "none"; setMsg("");
+      $("#qNum").textContent = `${state.q+1} / ${qs.length}`; $("#qNum").setAttribute("aria-label", `Вопрос ${state.q+1} из ${qs.length} ещё закрыт`);
+      $("#qText").textContent = state.q === 0 ? "Досмотр скоро начнётся" : "Отличная работа, пассажир. Следующий вопрос пока под замком";
+      $("#wait").hidden = false; $("#waitWhen").textContent = q.opensText;
+      const tick = () => { let d = opens - Date.now();
+        if (d <= 0){ clearInterval(waitTimer); $("#wait").hidden = true; renderQ(false); if (navigator.vibrate) navigator.vibrate(40); return; }
+        const D = Math.floor(d/864e5); d -= D*864e5; const H = Math.floor(d/36e5); d -= H*36e5; const M = Math.floor(d/6e4); d -= M*6e4; const S = Math.floor(d/1e3);
+        $("#wD").textContent = D; $("#wH").textContent = H; $("#wM").textContent = String(M).padStart(2,"0"); $("#wS").textContent = String(S).padStart(2,"0"); };
+      tick(); waitTimer = setInterval(tick, 1000); return;
+    }
+    $("#wait").hidden = true;
     $("#qForm").style.display = "";
     $("#qNum").textContent = `${state.q+1} / ${qs.length}`; $("#qNum").setAttribute("aria-label", `Вопрос ${state.q+1} из ${qs.length}`);
     $("#qText").textContent = qs[state.q].q;
@@ -487,6 +538,7 @@ footer{position:relative;z-index:2;text-align:center;color:#6b7488;font-size:13p
     }
   }
   $("#qForm").addEventListener("submit", checkAnswer);
+  $("#remind").addEventListener("click", downloadIcs);
   $("#answer").addEventListener("input", () => { if ($("#answer").getAttribute("aria-invalid")){ $("#answer").removeAttribute("aria-invalid"); } });
 
   /* ACT 3: pass */
