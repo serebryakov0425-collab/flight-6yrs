@@ -3,17 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Рейс 6YRS ✈️</title>
-<meta name="theme-color" content="#0b0f1a">
+<title>Рейс 6YRS · особое приглашение</title>
+<meta name="description" content="На ваше имя забронирован особый рейс">
+<meta name="theme-color" content="#0a0d18">
+<meta property="og:title" content="Рейс 6YRS ✈️">
+<meta property="og:description" content="На ваше имя забронирован особый рейс. Пройдите досмотр.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M32 6 6 58h52Z' fill='%231b130d' stroke='%23e8c38a' stroke-width='4'/><path d='M32 26 20 52h24Z' fill='%23f0b867'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <script>
 /* ============================================================
    НАСТРОЙКИ — ВСЁ, ЧТО НУЖНО ПОМЕНЯТЬ, ЗДЕСЬ
    ============================================================ */
 const CONFIG = {
-  name: "Любимая",                       // как она будет названа в билете
+  name: "Любимая",                         // как она будет названа в билете
   flightDate: "2026-12-28T16:30:00+05:00", // дата и время «посадки» (время Караганды)
   dateText: "28 декабря",
   boardingText: "16:30",
@@ -21,7 +26,7 @@ const CONFIG = {
   mapUrl: "https://2gis.kz/karaganda/firm/70000001088902612",
 
   // куда придёт её подтверждение. Заполни одно из двух:
-  telegram: "",      // твой ник в Telegram без @, например "dima_pilot"
+  telegram: "",      // твой ник в Telegram без @
   whatsapp: "",      // или номер в формате 77001234567
 
   // бонусные мили открываются после «приземления»
@@ -29,15 +34,16 @@ const CONFIG = {
   bonusPicks: 3,
 
   // ВОПРОСЫ ДОСМОТРА. answers — все варианты, которые засчитываются (регистр не важен)
+  // icon — название иконки Phosphor (phosphoricons.com)
   questions: [
-    { q: "Где мы впервые познакомились?", answers: ["ответ1"], hint: "Подсказка: вспомни самое начало 😉",
-      unlock: { icon: "📅", label: "Дата вылета", value: "28 декабря, понедельник" } },
+    { q: "Где мы впервые познакомились?", answers: ["ответ1"], hint: "Подсказка: вспомни самое начало",
+      unlock: { icon: "calendar-heart", label: "Дата вылета", value: "28 декабря, понедельник" } },
     { q: "Что я заказываю каждый раз, хотя обещал больше никогда?", answers: ["ответ2"], hint: "Подсказка: это еда, и ты всегда закатываешь глаза",
-      unlock: { icon: "🕓", label: "Время посадки", value: "16:30, на закате" } },
+      unlock: { icon: "clock", label: "Время посадки", value: "16:30, на закате" } },
     { q: "Как ты меня называешь, когда злишься?", answers: ["ответ3"], hint: "Подсказка: ты знаешь 😏",
-      unlock: { icon: "🧳", label: "Багаж", value: "Купальник, банная шапка, тёплая одежда, пижама" } },
+      unlock: { icon: "suitcase-rolling", label: "Багаж", value: "Купальник, банная шапка, тёплая одежда, пижама" } },
     { q: "Сколько лет мы вместе?", answers: ["6", "шесть", "6 лет", "шесть лет"], hint: "Подсказка: столько же, сколько букв в слове «капитан»… минус один",
-      unlock: { icon: "📍", label: "Терминал", value: "Откроется в посадочном талоне" } }
+      unlock: { icon: "map-pin", label: "Терминал", value: "Откроется в посадочном талоне" } }
   ],
 
   wrongReplies: [
@@ -52,298 +58,375 @@ const CONFIG = {
   baggage: ["Купальник", "Банная шапка", "Тёплая куртка и шапка", "Пижама", "Хорошее настроение", "Аппетит"],
 
   bonus: [
-    { icon: "⛸️", title: "Каток", note: "и горячее какао после" },
-    { icon: "🎳", title: "Боулинг", note: "проигравший исполняет желание" },
-    { icon: "🏎️", title: "Картинг", note: "капитан против штурмана" },
-    { icon: "📸", title: "Зимняя фотосессия", note: "в снегу, с пледом и термосом" },
-    { icon: "🎬", title: "Кино", note: "фильм выбираешь ты" },
-    { icon: "🛷", title: "Тюбинг и ватрушки", note: "визжать разрешено" },
-    { icon: "🍕", title: "Ленивый день", note: "пижамы, доставка, сериал, без телефонов" },
-    { icon: "🎤", title: "Караоке", note: "в отдельной комнате, без свидетелей" },
-    { icon: "🔫", title: "Лазертаг", note: "битва пары" },
-    { icon: "🥽", title: "VR-клуб", note: "улететь ещё дальше" },
-    { icon: "🎲", title: "Настолки в антикафе", note: "кто умнее за 6 лет" },
-    { icon: "🥐", title: "Завтрак вслепую", note: "каждый выбирает кафе для другого" }
+    { icon: "snowflake",         title: "Каток",               note: "и горячее какао после" },
+    { icon: "bowling-ball",      title: "Боулинг",             note: "проигравший исполняет желание" },
+    { icon: "flag-checkered",    title: "Картинг",             note: "капитан против штурмана" },
+    { icon: "camera",            title: "Зимняя фотосессия",   note: "в снегу, с пледом и термосом" },
+    { icon: "popcorn",           title: "Кино",                note: "фильм выбираешь ты" },
+    { icon: "person-simple-ski", title: "Тюбинг и ватрушки",   note: "визжать разрешено" },
+    { icon: "couch",             title: "Ленивый день",        note: "пижамы, доставка, сериал, без телефонов" },
+    { icon: "microphone-stage",  title: "Караоке",             note: "в отдельной комнате, без свидетелей" },
+    { icon: "crosshair",         title: "Лазертаг",            note: "битва пары" },
+    { icon: "virtual-reality",   title: "VR-клуб",             note: "улететь ещё дальше" },
+    { icon: "dice-five",         title: "Настолки в антикафе", note: "кто умнее за 6 лет" },
+    { icon: "coffee",            title: "Завтрак вслепую",     note: "каждый выбирает кафе для другого" }
   ]
 };
 </script>
 <style>
 :root{
-  --night:#0b0f1a; --night2:#141b2d; --gold:#e8c38a; --gold2:#c99a5b; --ink:#f4efe6; --muted:#a8b0c2;
-  --paper:#fbf7f0; --paperInk:#1d1a16; --paperMuted:#7b7368;
+  --bg:#0a0d18; --bg-2:#121a2e; --surface:rgba(22,30,52,.66); --surface-line:rgba(232,195,138,.22);
+  --gold:#e8c38a; --gold-2:#c99a5b; --gold-ink:#1b130a; --ink:#f4efe6; --ink-2:#c3c9d6; --ink-3:#9aa3b6;
+  --paper:#fbf7f0; --paper-2:#f2ebdf; --paper-line:#dccfb9; --paper-ink:#1d1a16; --paper-ink-2:#625a50;
+  --ok:#9fdcb0; --err:#ffb3a3; --radius:14px; --radius-lg:22px;
+  --ease:cubic-bezier(.2,.8,.2,1); --dur:240ms;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%;background:var(--night);color:var(--ink);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
+html{background:var(--bg);color-scheme:dark}
+body{min-height:100dvh;color:var(--ink);font:400 16px/1.5 Manrope,system-ui,sans-serif;overflow-x:hidden}
 .serif{font-family:"Cormorant Garamond",Georgia,serif}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
-.scene{position:relative;z-index:2;min-height:100dvh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px calc(32px + env(safe-area-inset-bottom))}
-.scene.active{display:flex;animation:fadeIn .8s ease both}
-@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.bg{position:fixed;inset:0;z-index:0;background:
-  radial-gradient(120% 70% at 50% 110%, #3a2414 0%, transparent 60%),
-  radial-gradient(90% 60% at 80% -10%, #1d2a4a 0%, transparent 60%),
-  linear-gradient(#0b0f1a,#101626 60%,#1a1410)}
-.btn{appearance:none;border:0;cursor:pointer;font:600 16px Manrope,sans-serif;letter-spacing:.2px;color:#1b130a;background:linear-gradient(180deg,#f1d4a3,#d6a96a);padding:16px 26px;border-radius:14px;box-shadow:0 8px 24px -8px rgba(232,195,138,.55);transition:transform .15s}
-.btn:active{transform:scale(.97)}
-.kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ph{line-height:1;vertical-align:-.12em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px}
 
-/* ACT 1 */
-#act1{padding:0}
-.window{position:relative;width:min(92vw,420px);height:min(74dvh,640px);border-radius:180px 180px 18px 18px;overflow:hidden;border:10px solid #2a1c12;box-shadow:0 0 0 2px #4a3220,0 30px 80px -20px #000,inset 0 0 40px rgba(0,0,0,.6)}
+.bg{position:fixed;inset:0;z-index:0;background:
+  radial-gradient(110% 60% at 50% 112%, #4a2c14 0%, transparent 62%),
+  radial-gradient(80% 50% at 85% -8%, #1f2d52 0%, transparent 60%),
+  linear-gradient(#0a0d18,#0f1526 55%,#171210)}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:1}
+.scene{position:relative;z-index:2;min-height:100dvh;display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:max(28px,env(safe-area-inset-top)) 18px max(32px,env(safe-area-inset-bottom))}
+.scene.active{display:flex;animation:rise .7s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.kicker{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.btn{appearance:none;border:0;cursor:pointer;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font:700 16px Manrope,sans-serif;color:var(--gold-ink);background:linear-gradient(180deg,#f3d9ab,#d4a663);padding:14px 26px;border-radius:var(--radius);
+  box-shadow:0 10px 28px -10px rgba(232,195,138,.6), inset 0 1px 0 rgba(255,255,255,.5);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),filter var(--dur)}
+.btn:hover{filter:brightness(1.05);box-shadow:0 14px 34px -10px rgba(232,195,138,.75), inset 0 1px 0 rgba(255,255,255,.5)}
+.btn:active{transform:scale(.97)}
+.btn .ph{font-size:20px}
+.btn.block{width:100%}
+
+/* ---------- ACT 1: window ---------- */
+.window-wrap{position:relative}
+.window-wrap::before{content:"";position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,184,103,.22),transparent);filter:blur(10px);z-index:-1;animation:glow 5s ease-in-out infinite}
+@keyframes glow{50%{opacity:.6}}
+.window{position:relative;width:min(88vw,400px);height:min(70dvh,600px);border-radius:200px 200px 16px 16px;overflow:hidden;border:10px solid #2a1c12;
+  box-shadow:0 0 0 2px #4a3220,0 0 0 4px rgba(232,195,138,.15),0 40px 90px -30px #000,inset 0 0 50px rgba(0,0,0,.6)}
 .window::before,.window::after{content:"";position:absolute;background:#2a1c12;z-index:7;pointer-events:none}
-.window::before{left:50%;top:0;height:25%;width:7px;transform:translateX(-50%)}
-.window::after{top:25%;left:0;right:0;height:7px}
-.behind{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 28px;background:radial-gradient(80% 60% at 50% 100%,#5a3414,#1a1220 70%,#0d1222)}
-.behind h1{font-size:40px;line-height:1.05;font-weight:600;color:var(--gold);margin:14px 0 12px;position:relative;z-index:4}
-.behind p{color:#e9dccb;font-size:16px;line-height:1.55;position:relative;z-index:4;max-width:290px}
-.behind .kicker{position:relative;z-index:4}
-.behind .lights{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);width:220px;height:150px;z-index:2}
-#frost{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:5;touch-action:none;cursor:pointer}
-.hint{position:absolute;z-index:6;left:0;right:0;bottom:22px;text-align:center;font-size:14px;color:#2c3a52;font-weight:600;pointer-events:none;transition:opacity .5s}
-.after1{margin-top:22px;opacity:0;transform:translateY(8px);transition:all .6s;pointer-events:none}
+.window::before{left:50%;top:0;height:24%;width:7px;transform:translateX(-50%)}
+.window::after{top:24%;left:0;right:0;height:7px}
+.sill{width:min(96vw,440px);height:14px;margin-top:-4px;border-radius:4px;background:linear-gradient(#3b2717,#22160d);box-shadow:0 10px 24px -8px #000}
+.behind{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 26px 40px;
+  background:radial-gradient(80% 55% at 50% 100%,#6a3d17,#1d1424 68%,#0d1222)}
+.behind > *{position:relative;z-index:4}
+.behind h1{font-size:clamp(34px,10vw,42px);line-height:1.04;font-weight:600;color:var(--gold);margin:14px 0 12px;text-wrap:balance}
+.behind p{color:#eadfce;font-size:16px;max-width:280px}
+.behind .house{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);width:200px;z-index:2}
+.house .bulb{animation:twinkle 2.6s ease-in-out infinite}
+.house .bulb:nth-child(3n){animation-delay:.8s}.house .bulb:nth-child(3n+1){animation-delay:1.6s}
+@keyframes twinkle{50%{opacity:.45}}
+#frost{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:5;touch-action:none;cursor:grab}
+.hint{position:absolute;z-index:6;left:0;right:0;bottom:26px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#26344d;font-weight:700;font-size:15px;pointer-events:none;transition:opacity .5s}
+.hint .ph{font-size:30px;animation:swipe 1.8s var(--ease) infinite}
+@keyframes swipe{0%,100%{transform:translateX(-14px) rotate(-8deg)}50%{transform:translateX(14px) rotate(8deg)}}
+.after1{margin-top:26px;opacity:0;transform:translateY(8px);transition:all .6s var(--ease);pointer-events:none}
 .after1.show{opacity:1;transform:none;pointer-events:auto}
 
-/* ACT 2 */
-.card{width:min(92vw,440px);background:rgba(20,27,45,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(232,195,138,.22);border-radius:22px;padding:26px 22px}
-.cp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.dots{display:flex;gap:6px}
-.dots i{width:22px;height:5px;border-radius:3px;background:rgba(255,255,255,.14);transition:background .4s}
-.dots i.done{background:var(--gold)}
-.q{font-size:28px;line-height:1.2;font-weight:600;margin:6px 0 18px}
-.field{width:100%;font:500 17px Manrope,sans-serif;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:15px 16px;outline:none}
-.field:focus{border-color:var(--gold)}
-.row{display:flex;gap:10px;margin-top:12px}
-.row .btn{flex:1}
-.msg{min-height:44px;margin-top:14px;font-size:15px;line-height:1.4;color:#ffb4a6;white-space:pre-line}
-.msg.ok{color:#a8e0b5}
-.shake{animation:shake .45s}
-@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-.unlocked{width:min(92vw,440px);margin-top:16px;display:grid;gap:8px}
-.chip{display:flex;align-items:center;gap:12px;background:rgba(232,195,138,.08);border:1px dashed rgba(232,195,138,.35);border-radius:14px;padding:11px 14px;animation:fadeIn .6s both}
-.chip b{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:600}
-.chip span{font-size:15px}
-.chip .e{font-size:22px}
-.stamp{position:fixed;z-index:50;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-12deg) scale(2);opacity:0;pointer-events:none;border:4px solid #7fd49a;color:#7fd49a;font:700 26px "JetBrains Mono",monospace;letter-spacing:3px;padding:10px 18px;border-radius:10px;background:rgba(11,15,26,.6)}
-.stamp.go{animation:stamp 1.1s ease forwards}
+/* ---------- ACT 2: passport control ---------- */
+.card{width:min(92vw,440px);background:var(--surface);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+  border:1px solid var(--surface-line);border-radius:var(--radius-lg);padding:24px 22px 22px;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+.cp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.cp-head .kicker .ph{font-size:20px}
+.progress{font:600 14px "JetBrains Mono",monospace;color:var(--ink-2);white-space:nowrap;flex:none}
+.bar{height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin:-8px 0 20px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-2),var(--gold));border-radius:4px;transition:width .6s var(--ease)}
+.q{font-size:clamp(26px,7.4vw,30px);line-height:1.18;font-weight:600;margin:0 0 20px;text-wrap:balance}
+.field-label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:8px}
+.field{width:100%;min-height:52px;font:500 17px Manrope,sans-serif;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px;outline:none;transition:border-color var(--dur),background var(--dur)}
+.field::placeholder{color:var(--ink-3)}
+.field:focus{border-color:var(--gold);background:rgba(255,255,255,.09)}
+.field[aria-invalid="true"]{border-color:var(--err)}
+.row{margin-top:12px}
+.msg{min-height:48px;margin-top:14px;font-size:15px;line-height:1.45;color:var(--err);white-space:pre-line;display:flex;gap:8px}
+.msg.ok{color:var(--ok)}
+.msg .ph{font-size:18px;flex:none;margin-top:2px}
+.shake{animation:shake .42s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.unlocked{width:min(92vw,440px);margin-top:14px;display:grid;gap:8px}
+.chip{display:flex;align-items:center;gap:14px;background:rgba(232,195,138,.07);border:1px dashed rgba(232,195,138,.38);border-radius:var(--radius);padding:12px 14px;animation:rise .55s var(--ease) both}
+.chip .ico{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(232,195,138,.14);color:var(--gold);font-size:22px}
+.chip b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.chip span{font-size:15px;color:var(--ink)}
+.stamp{position:fixed;z-index:50;left:50%;top:40%;transform:translate(-50%,-50%) rotate(-12deg);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;
+  border:3px solid var(--ok);color:var(--ok);font:700 24px "JetBrains Mono",monospace;letter-spacing:.14em;padding:10px 18px;border-radius:10px;background:rgba(10,13,24,.72)}
+.stamp.go{animation:stamp 1.1s var(--ease) forwards}
 @keyframes stamp{0%{opacity:0;transform:translate(-50%,-50%) rotate(-12deg) scale(2.2)}25%{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}75%{opacity:1}100%{opacity:0}}
+.printing{display:flex;align-items:center;gap:12px;color:var(--ink-2);font-size:16px}
+.printing .ph{font-size:24px;color:var(--gold);animation:fly 1.4s var(--ease) infinite}
+@keyframes fly{50%{transform:translate(6px,-4px)}}
 
-/* ACT 3 */
-#act3{justify-content:flex-start;padding-top:40px}
-.pass{width:min(94vw,420px);background:var(--paper);color:var(--paperInk);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);position:relative}
-.pass-top{background:linear-gradient(135deg,#1c2338,#2b2030);color:var(--ink);padding:18px 22px;display:flex;justify-content:space-between;align-items:center}
-.pass-top .air{font-size:22px;font-weight:600;color:var(--gold)}
-.pass-top small{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
-.route{display:flex;align-items:center;justify-content:space-between;padding:22px 22px 8px}
-.route .code{font:500 34px "JetBrains Mono",monospace;letter-spacing:1px}
-.route .city{font-size:12px;color:var(--paperMuted);margin-top:2px}
-.route .plane{flex:1;text-align:center;font-size:20px;color:var(--gold2);position:relative}
-.route .plane::before{content:"";position:absolute;left:12%;right:12%;top:50%;border-top:2px dashed #d9cbb5;z-index:0}
-.route .plane span{position:relative;background:var(--paper);padding:0 6px}
+/* ---------- ACT 3: boarding pass ---------- */
+#act3{justify-content:flex-start;padding-top:max(36px,env(safe-area-inset-top))}
+.slot{width:min(94vw,420px);overflow:hidden;padding-bottom:30px;margin-bottom:-30px}
+.pass{width:100%;background:var(--paper);color:var(--paper-ink);border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 34px 80px -24px rgba(0,0,0,.85);position:relative;animation:print 1.3s var(--ease) both}
+@keyframes print{from{transform:translateY(-104%)}to{transform:none}}
+.pass-top{position:relative;background:linear-gradient(135deg,#1a2136,#2a1f2e);color:var(--ink);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;overflow:hidden}
+.pass-top::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,226,170,.28) 50%,transparent 65%);transform:translateX(-100%);animation:foil 2.4s 1.2s var(--ease) both}
+@keyframes foil{to{transform:translateX(100%)}}
+.pass-top .air{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:600;color:var(--gold)}
+.pass-top small{display:block;font-size:12px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase}
+.route{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:22px 22px 6px}
+.route .code{font:600 34px "JetBrains Mono",monospace;letter-spacing:.02em}
+.route .city{font-size:13px;color:var(--paper-ink-2);margin-top:2px}
+.route .plane{flex:1;position:relative;height:24px;color:var(--gold-2)}
+.route .plane::before{content:"";position:absolute;left:4%;right:4%;top:50%;border-top:2px dashed var(--paper-line)}
+.route .plane .ph{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px;background:var(--paper);padding:0 6px;animation:cruise 3s ease-in-out infinite}
+@keyframes cruise{50%{transform:translate(-30%,-62%)}}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;padding:14px 22px 18px}
 .grid .full{grid-column:1/-1}
-.lbl{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--paperMuted);font-weight:600}
-.val{font-size:16px;font-weight:600;margin-top:3px;line-height:1.3}
-.val.big{font:500 24px "JetBrains Mono",monospace}
-.tear{position:relative;height:28px;margin:0 -1px}
-.tear::before{content:"";position:absolute;left:18px;right:18px;top:50%;border-top:2px dashed #d9cbb5}
-.tear i{position:absolute;top:0;width:28px;height:28px;border-radius:50%;background:var(--night)}
+.lbl{display:flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--paper-ink-2);font-weight:700}
+.lbl .ph{font-size:15px;color:var(--gold-2)}
+.val{font-size:17px;font-weight:600;margin-top:4px;line-height:1.3}
+.val.big{font:600 26px "JetBrains Mono",monospace}
+.sub{font-size:12px;color:var(--paper-ink-2)}
+.tear{position:relative;height:28px}
+.tear::before{content:"";position:absolute;left:20px;right:20px;top:50%;border-top:2px dashed var(--paper-line)}
+.tear i{position:absolute;top:0;width:28px;height:28px;border-radius:50%;background:var(--bg)}
 .tear i:first-child{left:-14px}.tear i:last-child{right:-14px}
-.stub{padding:6px 22px 22px}
-.addr{display:flex;gap:10px;align-items:flex-start;background:#f2ebdf;border-radius:12px;padding:12px;margin-top:6px}
-.addr .val{font-size:14.5px;font-weight:500}
-.mini{display:flex;gap:8px;margin-top:10px}
-.mini a,.mini button{flex:1;text-align:center;text-decoration:none;font:600 13px Manrope,sans-serif;color:var(--paperInk);background:#fff;border:1px solid #e3d8c6;border-radius:10px;padding:10px 6px;cursor:pointer}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.tags span{font-size:13px;background:#f2ebdf;border-radius:20px;padding:5px 10px}
-.barcode{height:54px;margin-top:16px;background:repeating-linear-gradient(90deg,#1d1a16 0 2px,transparent 2px 4px,#1d1a16 4px 7px,transparent 7px 8px,#1d1a16 8px 9px,transparent 9px 12px);border-radius:4px;opacity:.85}
-.countdown{width:min(94vw,420px);display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 6px}
-.countdown div{background:rgba(255,255,255,.05);border:1px solid rgba(232,195,138,.2);border-radius:14px;padding:12px 4px;text-align:center}
-.countdown b{display:block;font:500 26px "JetBrains Mono",monospace;color:var(--gold)}
-.countdown small{font-size:11px;color:var(--muted)}
-.confirm{width:min(94vw,420px);margin-top:14px;text-align:center}
-.confirm .btn{width:100%}
-.confirmed{display:none;margin-top:12px;color:#a8e0b5;font-weight:600}
-.small-note{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+.stub{padding:4px 22px 22px}
+.addr{display:flex;gap:12px;align-items:flex-start;background:var(--paper-2);border-radius:12px;padding:14px;margin-top:8px}
+.addr .ph{font-size:22px;color:var(--gold-2);flex:none}
+.addr .val{font-size:15px;font-weight:600;margin:0}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.mini a,.mini button{min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font:700 14px Manrope,sans-serif;color:var(--paper-ink);
+  background:#fff;border:1px solid var(--paper-line);border-radius:12px;padding:10px;cursor:pointer;transition:background var(--dur),transform var(--dur) var(--ease)}
+.mini a:hover,.mini button:hover{background:var(--paper-2)}
+.mini a:active,.mini button:active{transform:scale(.97)}
+.mini .ph{font-size:18px;color:var(--gold-2)}
+.note{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--paper-ink-2);margin-top:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{font-size:14px;background:var(--paper-2);border-radius:20px;padding:6px 12px}
+.barcode{height:56px;margin-top:18px;background:repeating-linear-gradient(90deg,var(--paper-ink) 0 2px,transparent 2px 4px,var(--paper-ink) 4px 7px,transparent 7px 8px,var(--paper-ink) 8px 9px,transparent 9px 12px);border-radius:4px;opacity:.88}
+.seat{font:600 12px "JetBrains Mono",monospace;color:var(--paper-ink-2);text-align:center;margin-top:8px;letter-spacing:.08em}
 
-/* bonus */
-.bonus{width:min(94vw,420px);margin-top:34px}
-.bonus h2{font-size:32px;font-weight:600;color:var(--gold);margin:6px 0 6px}
-.bonus p{color:var(--muted);font-size:14.5px;line-height:1.5}
-.coupons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.coupon{position:relative;text-align:left;cursor:pointer;background:rgba(255,255,255,.04);border:1px solid rgba(232,195,138,.2);border-radius:16px;padding:14px 12px;color:var(--ink);font-family:Manrope,sans-serif;transition:all .2s}
-.coupon .e{font-size:24px}
-.coupon b{display:block;font-size:14.5px;margin-top:6px}
-.coupon small{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.35}
-.coupon.sel{background:rgba(232,195,138,.16);border-color:var(--gold)}
-.coupon.sel::after{content:"✓";position:absolute;top:10px;right:12px;color:var(--gold);font-weight:700}
-.locked{position:relative;margin-top:16px;border-radius:18px;border:1px dashed rgba(232,195,138,.35);padding:26px 18px;text-align:center;background:rgba(255,255,255,.03)}
-.locked .e{font-size:34px}
-.locked b{display:block;margin-top:8px;font-size:16px}
-footer{position:relative;z-index:2;text-align:center;color:#5d6578;font-size:12px;padding:30px 0 40px}
-#toast{position:fixed;z-index:60;left:50%;bottom:28px;transform:translateX(-50%) translateY(30px);opacity:0;background:#1f2740;color:var(--ink);border:1px solid rgba(232,195,138,.35);padding:12px 18px;border-radius:12px;font-size:14px;transition:all .35s;pointer-events:none}
+.section{width:min(94vw,420px);margin-top:28px}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.countdown div{background:rgba(255,255,255,.05);border:1px solid var(--surface-line);border-radius:var(--radius);padding:12px 4px;text-align:center}
+.countdown b{display:block;font:600 28px "JetBrains Mono",monospace;color:var(--gold);font-variant-numeric:tabular-nums}
+.countdown small{font-size:12px;color:var(--ink-3)}
+.confirmed{display:none;align-items:center;justify-content:center;gap:8px;margin-top:4px;min-height:52px;color:var(--ok);font-weight:700;border:1px solid rgba(159,220,176,.35);border-radius:var(--radius);background:rgba(159,220,176,.07)}
+.confirmed .ph{font-size:22px}
+.muted{font-size:14px;color:var(--ink-3);line-height:1.5}
+
+.bonus h2{font-size:34px;font-weight:600;color:var(--gold);margin:8px 0 6px}
+.bonus p{color:var(--ink-2);font-size:15px}
+.coupons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.coupon{position:relative;text-align:left;cursor:pointer;min-height:132px;background:rgba(255,255,255,.04);border:1px solid var(--surface-line);border-radius:18px;padding:14px 12px;color:var(--ink);font-family:Manrope,sans-serif;
+  transition:background var(--dur),border-color var(--dur),transform var(--dur) var(--ease)}
+.coupon:hover{transform:translateY(-2px);border-color:rgba(232,195,138,.45)}
+.coupon:active{transform:scale(.98)}
+.coupon .ico{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(232,195,138,.12);color:var(--gold);font-size:22px;transition:background var(--dur),color var(--dur)}
+.coupon b{display:block;font-size:15px;margin-top:10px;line-height:1.25}
+.coupon small{display:block;font-size:13px;color:var(--ink-3);margin-top:4px;line-height:1.35}
+.coupon[aria-pressed="true"]{background:rgba(232,195,138,.14);border-color:var(--gold)}
+.coupon[aria-pressed="true"] .ico{background:var(--gold);color:var(--gold-ink)}
+.coupon .tick{position:absolute;top:12px;right:12px;font-size:20px;color:var(--gold);opacity:0;transform:scale(.6);transition:all var(--dur) var(--ease)}
+.coupon[aria-pressed="true"] .tick{opacity:1;transform:none}
+.locked{margin-top:18px;border-radius:18px;border:1px dashed rgba(232,195,138,.38);padding:28px 18px;text-align:center;background:rgba(255,255,255,.03)}
+.locked .ph{font-size:34px;color:var(--gold)}
+.locked b{display:block;margin-top:10px;font-size:17px}
+footer{position:relative;z-index:2;text-align:center;color:#6b7488;font-size:13px;padding:34px 0 max(40px,env(safe-area-inset-bottom))}
+#toast{position:fixed;z-index:60;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%) translateY(30px);opacity:0;background:#1f2740;color:var(--ink);border:1px solid var(--surface-line);padding:12px 18px;border-radius:12px;font-size:15px;transition:all .35s var(--ease);pointer-events:none;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  #sky{display:none}
+}
 </style>
 </head>
 <body>
-<div class="bg"></div>
-<canvas id="snow"></canvas>
+<div class="bg" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
 
+<main>
 <!-- ACT 1: замёрзшее окно -->
-<section class="scene" id="act1">
-  <div class="window" id="win">
-    <div class="behind">
-      <div class="kicker">Внимание, пассажир</div>
-      <h1 class="serif">На ваше имя забронирован особый рейс</h1>
-      <p>Но сначала нужно пройти досмотр 😏</p>
-      <svg class="lights" viewBox="0 0 220 150" aria-hidden="true">
-        <path d="M110 8 L20 142 L200 142 Z" fill="#1b130d" stroke="#3b2717" stroke-width="3"/>
-        <path d="M110 40 L58 130 L162 130 Z" fill="#f0b867" opacity=".85"/>
-        <path d="M110 40 L58 130 L162 130 Z" fill="none" stroke="#2a1c12" stroke-width="3"/>
-        <line x1="110" y1="40" x2="110" y2="130" stroke="#2a1c12" stroke-width="3"/>
-        <g fill="#ffd89a">
-          <circle cx="30" cy="128" r="2.4"/><circle cx="42" cy="110" r="2.4"/><circle cx="54" cy="92" r="2.4"/><circle cx="66" cy="74" r="2.4"/><circle cx="78" cy="56" r="2.4"/><circle cx="90" cy="38" r="2.4"/><circle cx="102" cy="20" r="2.4"/>
-          <circle cx="190" cy="128" r="2.4"/><circle cx="178" cy="110" r="2.4"/><circle cx="166" cy="92" r="2.4"/><circle cx="154" cy="74" r="2.4"/><circle cx="142" cy="56" r="2.4"/><circle cx="130" cy="38" r="2.4"/><circle cx="118" cy="20" r="2.4"/>
-        </g>
-      </svg>
+<section class="scene" id="act1" aria-label="Приглашение">
+  <div class="window-wrap">
+    <div class="window" id="win">
+      <div class="behind">
+        <div class="kicker">Внимание, пассажир</div>
+        <h1 class="serif">На ваше имя забронирован особый рейс</h1>
+        <p>Но сначала нужно пройти досмотр 😏</p>
+        <svg class="house" viewBox="0 0 220 150" aria-hidden="true">
+          <path d="M110 8 L20 142 L200 142 Z" fill="#1b130d" stroke="#3b2717" stroke-width="3"/>
+          <path d="M110 42 L60 132 L160 132 Z" fill="#f0b867" opacity=".9"/>
+          <path d="M110 42 L60 132 L160 132 Z" fill="none" stroke="#2a1c12" stroke-width="3"/>
+          <line x1="110" y1="42" x2="110" y2="132" stroke="#2a1c12" stroke-width="3"/>
+          <line x1="76" y1="104" x2="144" y2="104" stroke="#2a1c12" stroke-width="3"/>
+          <g fill="#ffd89a">
+            <circle class="bulb" cx="30" cy="128" r="2.6"/><circle class="bulb" cx="42" cy="110" r="2.6"/><circle class="bulb" cx="54" cy="92" r="2.6"/><circle class="bulb" cx="66" cy="74" r="2.6"/><circle class="bulb" cx="78" cy="56" r="2.6"/><circle class="bulb" cx="90" cy="38" r="2.6"/><circle class="bulb" cx="102" cy="20" r="2.6"/>
+            <circle class="bulb" cx="190" cy="128" r="2.6"/><circle class="bulb" cx="178" cy="110" r="2.6"/><circle class="bulb" cx="166" cy="92" r="2.6"/><circle class="bulb" cx="154" cy="74" r="2.6"/><circle class="bulb" cx="142" cy="56" r="2.6"/><circle class="bulb" cx="130" cy="38" r="2.6"/><circle class="bulb" cx="118" cy="20" r="2.6"/>
+          </g>
+        </svg>
+      </div>
+      <canvas id="frost" aria-label="Замёрзшее стекло. Проведите пальцем, чтобы протереть"></canvas>
+      <div class="hint" id="hint"><i class="ph ph-hand-tap" aria-hidden="true"></i><span id="hintText">Протри стекло пальцем</span></div>
     </div>
-    <canvas id="frost"></canvas>
-    <div class="hint" id="hint">Протри стекло пальцем ☝️</div>
   </div>
-  <div class="after1" id="after1"><button class="btn" id="toControl">Пройти досмотр →</button></div>
+  <div class="sill" aria-hidden="true"></div>
+  <div class="after1" id="after1"><button class="btn" id="toControl" type="button">Пройти досмотр <i class="ph ph-arrow-right" aria-hidden="true"></i></button></div>
 </section>
 
 <!-- ACT 2: паспортный контроль -->
-<section class="scene" id="act2">
+<section class="scene" id="act2" aria-label="Паспортный контроль">
   <div class="card" id="cpCard">
     <div class="cp-head">
-      <div class="kicker">Паспортный контроль</div>
-      <div class="dots" id="dots"></div>
+      <div class="kicker"><i class="ph ph-fingerprint" aria-hidden="true"></i>Паспортный контроль</div>
+      <div class="progress" id="qNum" aria-live="polite"></div>
     </div>
-    <div class="mono" style="font-size:12px;color:var(--muted)" id="qNum"></div>
-    <div class="q serif" id="qText"></div>
-    <input class="field" id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ваш ответ">
-    <div class="row"><button class="btn" id="check">Проверить</button></div>
-    <div class="msg" id="msg"></div>
+    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+    <h2 class="q serif" id="qText"></h2>
+    <form id="qForm" novalidate>
+      <label class="field-label" for="answer" id="answerLabel">Ваш ответ</label>
+      <input class="field" id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Напишите ответ" aria-describedby="msg">
+      <div class="row"><button class="btn block" id="check" type="submit">Проверить <i class="ph ph-seal-check" aria-hidden="true"></i></button></div>
+    </form>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
   </div>
-  <div class="unlocked" id="unlocked"></div>
+  <div class="unlocked" id="unlocked" aria-label="Открытые детали рейса"></div>
 </section>
 
 <!-- ACT 3: посадочный талон -->
-<section class="scene" id="act3">
-  <div class="kicker" style="margin-bottom:12px">Досмотр пройден ✓</div>
-  <div class="pass">
+<section class="scene" id="act3" aria-label="Посадочный талон">
+  <div class="kicker" style="margin-bottom:14px"><i class="ph ph-check-circle" aria-hidden="true"></i>Досмотр пройден</div>
+  <div class="slot">
+  <article class="pass" aria-label="Посадочный талон">
     <div class="pass-top">
-      <div><small>Авиакомпания</small><div class="air serif">Капитан Airlines</div></div>
-      <div style="text-align:right"><small>Рейс</small><div class="mono" style="font-size:18px">6YRS‑2812</div></div>
+      <div><small>Авиакомпания</small><div class="air serif"><i class="ph ph-airplane-tilt" aria-hidden="true"></i>Капитан Airlines</div></div>
+      <div style="text-align:right"><small>Рейс</small><div class="mono" style="font-size:18px;font-weight:600">6YRS‑2812</div></div>
     </div>
     <div class="route">
       <div><div class="code">6YR</div><div class="city">6 лет вместе</div></div>
-      <div class="plane"><span>✈</span></div>
+      <div class="plane" aria-hidden="true"><i class="ph ph-airplane-tilt"></i></div>
       <div style="text-align:right"><div class="code">SHL</div><div class="city">Дача Shalash</div></div>
     </div>
     <div class="grid">
-      <div class="full"><div class="lbl">Пассажир</div><div class="val" id="pName"></div></div>
-      <div><div class="lbl">Дата</div><div class="val" id="pDate"></div></div>
-      <div><div class="lbl">Посадка</div><div class="val big" id="pTime"></div></div>
-      <div><div class="lbl">Класс</div><div class="val">Бизнес‑романтик</div></div>
-      <div><div class="lbl">Место</div><div class="val">Рядом со мной</div><div style="font-size:11px;color:var(--paperMuted)">без права пересадки</div></div>
-      <div class="full"><div class="lbl">Бортовое питание</div><div class="val">Шашлык от капитана 🔥</div></div>
-      <div class="full"><div class="lbl">На борту</div><div class="val">Баня · горячий чан под звёздами · завтрак</div></div>
+      <div class="full"><div class="lbl"><i class="ph ph-heart" aria-hidden="true"></i>Пассажир</div><div class="val" id="pName"></div></div>
+      <div><div class="lbl"><i class="ph ph-calendar-blank" aria-hidden="true"></i>Дата</div><div class="val" id="pDate"></div></div>
+      <div><div class="lbl"><i class="ph ph-clock" aria-hidden="true"></i>Посадка</div><div class="val big" id="pTime"></div></div>
+      <div><div class="lbl"><i class="ph ph-sparkle" aria-hidden="true"></i>Класс</div><div class="val">Бизнес‑романтик</div></div>
+      <div><div class="lbl"><i class="ph ph-ticket" aria-hidden="true"></i>Место</div><div class="val">Рядом со мной</div><div class="sub">без права пересадки</div></div>
+      <div class="full"><div class="lbl"><i class="ph ph-fire" aria-hidden="true"></i>Бортовое питание</div><div class="val">Шашлык от капитана</div></div>
+      <div class="full"><div class="lbl"><i class="ph ph-moon-stars" aria-hidden="true"></i>На борту</div><div class="val">Баня · горячий чан под звёздами · завтрак</div></div>
     </div>
-    <div class="tear"><i></i><i></i></div>
+    <div class="tear" aria-hidden="true"><i></i><i></i></div>
     <div class="stub">
-      <div class="lbl">Терминал · адрес для такси</div>
-      <div class="addr"><span style="font-size:20px">📍</span><div class="val" id="pAddr"></div></div>
+      <div class="lbl"><i class="ph ph-map-pin" aria-hidden="true"></i>Терминал · адрес для такси</div>
+      <div class="addr"><i class="ph ph-navigation-arrow" aria-hidden="true"></i><div class="val" id="pAddr"></div></div>
       <div class="mini">
-        <button id="copyAddr">Скопировать адрес</button>
-        <a id="mapLink" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+        <button id="copyAddr" type="button"><i class="ph ph-copy" aria-hidden="true"></i>Скопировать</button>
+        <a id="mapLink" target="_blank" rel="noopener"><i class="ph ph-map-trifold" aria-hidden="true"></i>На карте</a>
       </div>
-      <div class="small-note" style="color:var(--paperMuted)">Трансфер оплачен авиакомпанией 💸</div>
-      <div style="margin-top:16px"><div class="lbl">Багаж пассажира</div><div class="tags" id="pBag"></div></div>
-      <div class="barcode"></div>
-      <div class="mono" style="font-size:11px;color:var(--paperMuted);text-align:center;margin-top:6px">ROW 1 · SEAT 1A+1B · FOREVER</div>
+      <div class="note"><i class="ph ph-gift" aria-hidden="true"></i>Трансфер оплачен авиакомпанией</div>
+      <div style="margin-top:18px"><div class="lbl"><i class="ph ph-suitcase-rolling" aria-hidden="true"></i>Багаж пассажира</div><div class="tags" id="pBag"></div></div>
+      <div class="barcode" aria-hidden="true"></div>
+      <div class="seat">ROW 1 · SEAT 1A+1B · FOREVER</div>
+    </div>
+  </article>
+  </div>
+
+  <div class="section">
+    <div class="kicker"><i class="ph ph-hourglass-medium" aria-hidden="true"></i><span id="cdNote">До посадки</span></div>
+    <div class="countdown" role="timer" aria-label="Время до посадки">
+      <div><b id="cdD">0</b><small>дней</small></div>
+      <div><b id="cdH">0</b><small>часов</small></div>
+      <div><b id="cdM">0</b><small>минут</small></div>
+      <div><b id="cdS">0</b><small>секунд</small></div>
     </div>
   </div>
 
-  <div class="countdown">
-    <div><b id="cdD">0</b><small>дней</small></div>
-    <div><b id="cdH">0</b><small>часов</small></div>
-    <div><b id="cdM">0</b><small>минут</small></div>
-    <div><b id="cdS">0</b><small>секунд</small></div>
-  </div>
-  <div class="small-note" id="cdNote">до посадки</div>
-
-  <div class="confirm">
-    <button class="btn" id="confirmBtn">Подтвердить посадку ✈️</button>
-    <div class="confirmed" id="confirmed">Посадка подтверждена. Капитан уже счастлив ❤️</div>
+  <div class="section">
+    <button class="btn block" id="confirmBtn" type="button">Подтвердить посадку <i class="ph ph-airplane-takeoff" aria-hidden="true"></i></button>
+    <div class="confirmed" id="confirmed" role="status"><i class="ph ph-check-circle" aria-hidden="true"></i>Посадка подтверждена. Капитан уже счастлив</div>
   </div>
 
-  <div class="bonus">
-    <div class="kicker">Программа лояльности</div>
+  <div class="section bonus">
+    <div class="kicker"><i class="ph ph-star" aria-hidden="true"></i>Программа лояльности</div>
     <h2 class="serif">Бонусные мили</h2>
     <p id="bonusText"></p>
     <div id="bonusBody"></div>
   </div>
 </section>
+</main>
 
 <footer>Капитан Airlines · 6 лет без единой отмены рейса</footer>
-<div class="stamp" id="stamp">ДОПУЩЕНА</div>
-<div id="toast"></div>
+<div class="stamp" id="stamp" aria-hidden="true"><i class="ph ph-seal-check"></i>ДОПУЩЕНА</div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
   const $ = s => document.querySelector(s);
   const params = new URLSearchParams(location.search);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const KEY = "flight6yrs";
   if (params.has("reset")) localStorage.removeItem(KEY);
   const state = Object.assign({ act: 1, q: 0, confirmed: false, picks: [] }, JSON.parse(localStorage.getItem(KEY) || "{}"));
   const save = () => localStorage.setItem(KEY, JSON.stringify(state));
-  const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2200); };
+  const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2400); };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 
-  /* snow */
-  const sc = $("#snow"), sx = sc.getContext("2d"); let flakes = [];
-  function sizeSnow(){ const d = devicePixelRatio || 1; sc.width = innerWidth * d; sc.height = innerHeight * d; sx.setTransform(d,0,0,d,0,0);
-    flakes = Array.from({length: Math.round(innerWidth/6)}, () => ({x: Math.random()*innerWidth, y: Math.random()*innerHeight, r: Math.random()*2+.6, s: Math.random()*.6+.3, w: Math.random()*Math.PI*2})); }
-  function snow(){ sx.clearRect(0,0,innerWidth,innerHeight); sx.fillStyle = "#fff";
+  /* sky: stars + snow */
+  const sc = $("#sky"), sx = sc.getContext("2d"); let flakes = [], stars = [];
+  function sizeSky(){ const d = devicePixelRatio || 1; sc.width = innerWidth*d; sc.height = innerHeight*d; sx.setTransform(d,0,0,d,0,0);
+    flakes = Array.from({length: Math.round(innerWidth/7)}, () => ({x: Math.random()*innerWidth, y: Math.random()*innerHeight, r: Math.random()*1.9+.5, s: Math.random()*.55+.25, w: Math.random()*6.3}));
+    stars = Array.from({length: Math.round(innerWidth/5)}, () => ({x: Math.random()*innerWidth, y: Math.random()*innerHeight*.6, r: Math.random()*.9+.2, p: Math.random()*6.3})); }
+  let t0 = 0;
+  function sky(t){ sx.clearRect(0,0,innerWidth,innerHeight); sx.fillStyle = "#fff";
+    for (const s of stars){ sx.globalAlpha = .25 + .35*Math.abs(Math.sin(t/1400 + s.p)); sx.beginPath(); sx.arc(s.x, s.y, s.r, 0, 7); sx.fill(); }
     for (const f of flakes){ f.y += f.s; f.w += .01; f.x += Math.sin(f.w)*.3; if (f.y > innerHeight+5){ f.y = -5; f.x = Math.random()*innerWidth; }
-      sx.globalAlpha = .3 + f.r/5; sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 7); sx.fill(); }
-    sx.globalAlpha = 1; requestAnimationFrame(snow); }
-  addEventListener("resize", sizeSnow); sizeSnow(); snow();
+      sx.globalAlpha = .25 + f.r/5; sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 7); sx.fill(); }
+    sx.globalAlpha = 1; requestAnimationFrame(sky); }
+  if (!reduce){ addEventListener("resize", sizeSky); sizeSky(); requestAnimationFrame(sky); }
 
-  /* scenes */
   function show(n){ document.querySelectorAll(".scene").forEach(s => s.classList.remove("active")); $("#act"+n).classList.add("active"); state.act = n; save(); scrollTo(0,0);
-    if (n === 1) initFrost(); if (n === 2) renderQ(); if (n === 3) renderPass(); }
+    if (n === 1) initFrost(); if (n === 2) renderQ(true); if (n === 3) renderPass(); }
 
   /* ACT 1: frost */
   let frostReady = false;
   function initFrost(){
     if (frostReady) return; frostReady = true;
-    const c = $("#frost"), win = $("#win");
+    const c = $("#frost");
     requestAnimationFrame(() => {
       const r = c.getBoundingClientRect(), dpr = devicePixelRatio || 1;
-      c.width = r.width * dpr; c.height = r.height * dpr; const x = c.getContext("2d", { willReadFrequently: true }); x.scale(dpr, dpr);
+      c.width = r.width*dpr; c.height = r.height*dpr; const x = c.getContext("2d", { willReadFrequently: true }); x.scale(dpr, dpr);
       const W = r.width, H = r.height;
-      x.fillStyle = "#dfe9f3"; x.fillRect(0,0,W,H);
-      for (let i = 0; i < 2600; i++){ x.fillStyle = `rgba(${Math.random()<.5?255:200},${230+Math.random()*25|0},255,${(Math.random()*.5).toFixed(2)})`; const s = Math.random()*3; x.fillRect(Math.random()*W, Math.random()*H, s, s); }
-      x.strokeStyle = "rgba(255,255,255,.55)"; x.lineWidth = .8;
-      for (let i = 0; i < 40; i++){ let px = Math.random()*W, py = Math.random()*H; x.beginPath(); x.moveTo(px,py);
+      const g0 = x.createLinearGradient(0,0,0,H); g0.addColorStop(0,"#eaf1f8"); g0.addColorStop(1,"#d5e2ee"); x.fillStyle = g0; x.fillRect(0,0,W,H);
+      for (let i = 0; i < 2600; i++){ x.fillStyle = `rgba(255,255,255,${(Math.random()*.6).toFixed(2)})`; const s = Math.random()*3; x.fillRect(Math.random()*W, Math.random()*H, s, s); }
+      x.strokeStyle = "rgba(255,255,255,.6)"; x.lineWidth = .8;
+      for (let i = 0; i < 46; i++){ let px = Math.random()*W, py = Math.random()*H; x.beginPath(); x.moveTo(px,py);
         for (let k = 0; k < 8; k++){ px += (Math.random()-.5)*40; py += (Math.random()-.5)*40; x.lineTo(px,py); } x.stroke(); }
       x.globalCompositeOperation = "destination-out";
       let down = false, last = null, moves = 0, done = false;
-      const pos = e => { const b = c.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e; return { x: t.clientX - b.left, y: t.clientY - b.top }; };
+      const pos = e => { const b = c.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
       const brush = (a, b) => { const steps = Math.max(1, Math.hypot(b.x-a.x, b.y-a.y)/6);
         for (let i = 0; i <= steps; i++){ const px = a.x + (b.x-a.x)*i/steps, py = a.y + (b.y-a.y)*i/steps; const g = x.createRadialGradient(px,py,0,px,py,36);
           g.addColorStop(0,"rgba(0,0,0,1)"); g.addColorStop(1,"rgba(0,0,0,0)"); x.fillStyle = g; x.beginPath(); x.arc(px,py,36,0,7); x.fill(); } };
       const cleared = () => { const d = x.getImageData(0,0,c.width,c.height).data; let clear = 0, n = 0;
         for (let i = 3; i < d.length; i += 4*37){ n++; if (d[i] < 60) clear++; } return clear/n; };
       const finish = () => { if (done) return; done = true; c.style.transition = "opacity 1.2s"; c.style.opacity = 0; $("#hint").style.opacity = 0;
-        setTimeout(() => { c.style.display = "none"; $("#after1").classList.add("show"); }, 900); };
-      const start = e => { e.preventDefault(); down = true; last = pos(e); brush(last,last); $("#hint").style.opacity = 0; };
-      const move = e => { if (!down) return; e.preventDefault(); const p = pos(e); brush(last,p); last = p; if (++moves % 12 === 0 && cleared() > .42) finish(); };
+        if (navigator.vibrate) navigator.vibrate(30);
+        setTimeout(() => { c.style.display = "none"; $("#after1").classList.add("show"); $("#toControl").focus({ preventScroll: true }); }, 900); };
+      c.addEventListener("pointerdown", e => { e.preventDefault(); c.setPointerCapture(e.pointerId); down = true; last = pos(e); brush(last,last); $("#hint").style.opacity = 0; });
+      c.addEventListener("pointermove", e => { if (!down) return; e.preventDefault(); const p = pos(e); brush(last,p); last = p; if (++moves % 12 === 0 && cleared() > .42) finish(); });
       const end = () => { if (!down) return; down = false; if (!done && cleared() > .42) finish(); };
-      c.addEventListener("pointerdown", start); c.addEventListener("pointermove", move); addEventListener("pointerup", end); addEventListener("pointercancel", end);
-      setTimeout(() => { if (!done && moves === 0){ $("#hint").textContent = "Ну же, проведи пальцем по стеклу ❄️"; $("#hint").style.opacity = 1; } }, 6000);
+      c.addEventListener("pointerup", end); c.addEventListener("pointercancel", end);
+      // keyboard / fallback: Enter or Space melts the frost
+      c.tabIndex = 0; c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); finish(); } });
+      setTimeout(() => { if (!done && moves === 0){ $("#hintText").textContent = "Ну же, проведи пальцем по стеклу"; $("#hint").style.opacity = 1; } }, 6000);
     });
   }
   $("#toControl").onclick = () => show(2);
@@ -351,36 +434,42 @@ footer{position:relative;z-index:2;text-align:center;color:#5d6578;font-size:12p
   /* ACT 2: questions */
   const norm = s => s.toLowerCase().replace(/ё/g,"е").replace(/[.,!?;:"'«»()\-–—]/g," ").replace(/\s+/g," ").trim();
   let wrong = 0;
-  function renderQ(){
+  const setMsg = (text, ok) => { const m = $("#msg"); m.className = "msg" + (ok ? " ok" : "");
+    m.innerHTML = text ? `<i class="ph ${ok ? "ph-check-circle" : "ph-warning-circle"}" aria-hidden="true"></i><span>${esc(text)}</span>` : ""; };
+  function renderQ(first){
     const qs = CONFIG.questions;
-    $("#dots").innerHTML = qs.map((_,i) => `<i class="${i < state.q ? "done" : ""}"></i>`).join("");
+    $("#barFill").style.width = (state.q / qs.length * 100) + "%";
     $("#unlocked").innerHTML = qs.slice(0, state.q).map(q =>
-      `<div class="chip"><div class="e">${q.unlock.icon}</div><div><b>${q.unlock.label}</b><span>${q.unlock.value}</span></div></div>`).join("");
-    if (state.q >= qs.length){ $("#qNum").textContent = ""; $("#qText").textContent = "Досмотр пройден. Печатаем посадочный талон…"; $("#answer").style.display = "none"; $("#check").style.display = "none"; setTimeout(() => show(3), 1600); return; }
-    $("#answer").style.display = ""; $("#check").style.display = "";
-    $("#qNum").textContent = `ВОПРОС ${state.q+1} ИЗ ${qs.length}`;
+      `<div class="chip"><div class="ico"><i class="ph ph-${esc(q.unlock.icon)}" aria-hidden="true"></i></div><div><b>${esc(q.unlock.label)}</b><span>${esc(q.unlock.value)}</span></div></div>`).join("");
+    if (state.q >= qs.length){
+      $("#qNum").textContent = `${qs.length}/${qs.length}`; $("#qText").innerHTML = `<span class="printing"><i class="ph ph-airplane-tilt" aria-hidden="true"></i>Досмотр пройден. Печатаем посадочный талон…</span>`;
+      $("#qForm").style.display = "none"; setMsg(""); setTimeout(() => show(3), 1800); return; }
+    $("#qForm").style.display = "";
+    $("#qNum").textContent = `${state.q+1} / ${qs.length}`; $("#qNum").setAttribute("aria-label", `Вопрос ${state.q+1} из ${qs.length}`);
     $("#qText").textContent = qs[state.q].q;
-    $("#answer").value = ""; $("#msg").textContent = ""; $("#msg").className = "msg"; wrong = 0;
+    $("#answer").value = ""; $("#answer").removeAttribute("aria-invalid"); setMsg(""); wrong = 0;
+    if (!first) $("#answer").focus({ preventScroll: true });
   }
-  function checkAnswer(){
+  function checkAnswer(e){
+    e.preventDefault();
     const q = CONFIG.questions[state.q]; if (!q) return; const v = norm($("#answer").value);
-    if (!v){ $("#msg").className = "msg"; $("#msg").textContent = "Пассажир, ответ обязателен 🙂"; return; }
+    if (!v){ $("#answer").setAttribute("aria-invalid","true"); setMsg("Пассажир, ответ обязателен 🙂"); return; }
     const ok = q.answers.some(a => { const n = norm(a); return v === n || (n.length > 2 && v.includes(n)); });
     if (ok){
-      $("#msg").className = "msg ok"; $("#msg").textContent = "Верно! Проходите ✓";
+      $("#answer").removeAttribute("aria-invalid"); setMsg("Верно! Проходите", true);
       const st = $("#stamp"); st.classList.remove("go"); void st.offsetWidth; st.classList.add("go");
       if (navigator.vibrate) navigator.vibrate(40);
-      state.q++; save(); setTimeout(renderQ, 1100);
+      state.q++; save(); $("#barFill").style.width = (state.q / CONFIG.questions.length * 100) + "%"; setTimeout(() => renderQ(false), 1100);
     } else {
-      wrong++; const card = $("#cpCard"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      wrong++; $("#answer").setAttribute("aria-invalid","true");
+      const card = $("#cpCard"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
       if (navigator.vibrate) navigator.vibrate([30,40,30]);
       const r = CONFIG.wrongReplies[Math.floor(Math.random()*CONFIG.wrongReplies.length)];
-      $("#msg").className = "msg"; $("#msg").textContent = wrong >= 2 && q.hint ? `${r}\n${q.hint}` : r;
+      setMsg(wrong >= 2 && q.hint ? `${r}\n${q.hint}` : r);
     }
   }
-  $("#check").onclick = checkAnswer;
-  $("#answer").addEventListener("keydown", e => { if (e.key === "Enter") checkAnswer(); });
-  $("#answer").addEventListener("input", () => { if ($("#msg").textContent === "Пассажир, ответ обязателен 🙂") $("#msg").textContent = ""; });
+  $("#qForm").addEventListener("submit", checkAnswer);
+  $("#answer").addEventListener("input", () => { if ($("#answer").getAttribute("aria-invalid")){ $("#answer").removeAttribute("aria-invalid"); } });
 
   /* ACT 3: pass */
   let cdTimer;
@@ -390,13 +479,13 @@ footer{position:relative;z-index:2;text-align:center;color:#5d6578;font-size:12p
     $("#pTime").textContent = CONFIG.boardingText;
     $("#pAddr").textContent = CONFIG.address;
     $("#mapLink").href = CONFIG.mapUrl;
-    $("#pBag").innerHTML = CONFIG.baggage.map(b => `<span>${b}</span>`).join("");
+    $("#pBag").innerHTML = CONFIG.baggage.map(b => `<span>${esc(b)}</span>`).join("");
     const target = new Date(CONFIG.flightDate).getTime();
     clearInterval(cdTimer);
     const tick = () => { let d = Math.max(0, target - Date.now());
-      if (d === 0) $("#cdNote").textContent = "Посадка началась! Капитан ждёт ✈️";
+      if (d === 0) $("#cdNote").textContent = "Посадка началась. Капитан ждёт";
       const D = Math.floor(d/864e5); d -= D*864e5; const H = Math.floor(d/36e5); d -= H*36e5; const M = Math.floor(d/6e4); d -= M*6e4; const S = Math.floor(d/1e3);
-      $("#cdD").textContent = D; $("#cdH").textContent = H; $("#cdM").textContent = M; $("#cdS").textContent = S; };
+      $("#cdD").textContent = D; $("#cdH").textContent = H; $("#cdM").textContent = String(M).padStart(2,"0"); $("#cdS").textContent = String(S).padStart(2,"0"); };
     tick(); cdTimer = setInterval(tick, 1000);
     renderConfirm(); renderBonus();
   }
@@ -408,20 +497,25 @@ footer{position:relative;z-index:2;text-align:center;color:#5d6578;font-size:12p
   }
   function renderConfirm(){
     $("#confirmBtn").style.display = state.confirmed ? "none" : "";
-    $("#confirmed").style.display = state.confirmed ? "block" : "none";
+    $("#confirmed").style.display = state.confirmed ? "flex" : "none";
   }
   $("#confirmBtn").onclick = () => {
     state.confirmed = true; save(); renderConfirm(); burst();
     sendMsg(`✈️ Пассажир ${CONFIG.name} подтверждает посадку на рейс 6YRS-2812, ${CONFIG.dateText}, ${CONFIG.boardingText}. Капитан, жди ❤️`);
   };
-  $("#copyAddr").onclick = async () => { try { await navigator.clipboard.writeText(CONFIG.address); toast("Адрес скопирован 📋"); } catch { toast(CONFIG.address); } };
+  $("#copyAddr").onclick = async () => { try { await navigator.clipboard.writeText(CONFIG.address); toast("Адрес скопирован"); } catch { toast(CONFIG.address); } };
 
   function burst(){
-    const c = document.createElement("canvas"); c.style.cssText = "position:fixed;inset:0;z-index:70;pointer-events:none"; document.body.appendChild(c);
-    c.width = innerWidth; c.height = innerHeight; const x = c.getContext("2d"); const em = ["❤️","✈️","❄️","✨","🔥"];
-    const ps = Array.from({length: 70}, () => ({ x: innerWidth/2, y: innerHeight*.75, vx: (Math.random()-.5)*12, vy: -Math.random()*14-6, e: em[Math.random()*em.length|0] }));
-    let t = 0; (function f(){ x.clearRect(0,0,c.width,c.height); x.font = "24px serif"; for (const p of ps){ p.vy += .35; p.x += p.vx; p.y += p.vy; x.fillText(p.e, p.x, p.y); }
-      if (++t < 120) requestAnimationFrame(f); else c.remove(); })();
+    if (reduce) return;
+    const c = document.createElement("canvas"); c.setAttribute("aria-hidden","true"); c.style.cssText = "position:fixed;inset:0;z-index:70;pointer-events:none"; document.body.appendChild(c);
+    c.width = innerWidth; c.height = innerHeight; const x = c.getContext("2d");
+    const cols = ["#e8c38a","#f3d9ab","#ffffff","#ff8f8f","#c99a5b"];
+    const ps = Array.from({length: 90}, () => ({ x: innerWidth/2, y: innerHeight*.72, vx: (Math.random()-.5)*13, vy: -Math.random()*15-6, s: Math.random()*6+4, r: Math.random()*6.3, vr: (Math.random()-.5)*.3, c: cols[Math.random()*cols.length|0], h: Math.random() < .35 }));
+    const heart = (s) => { x.beginPath(); x.moveTo(0, s*.3); x.bezierCurveTo(0, 0, -s*.6, 0, -s*.6, s*.3); x.bezierCurveTo(-s*.6, s*.6, 0, s*.8, 0, s); x.bezierCurveTo(0, s*.8, s*.6, s*.6, s*.6, s*.3); x.bezierCurveTo(s*.6, 0, 0, 0, 0, s*.3); x.fill(); };
+    let t = 0; (function f(){ x.clearRect(0,0,c.width,c.height);
+      for (const p of ps){ p.vy += .34; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.globalAlpha = Math.max(0, 1 - t/130);
+        if (p.h) heart(p.s*1.6); else x.fillRect(-p.s/2, -p.s/4, p.s, p.s/2); x.restore(); }
+      if (++t < 130) requestAnimationFrame(f); else c.remove(); })();
   }
 
   /* bonus miles */
@@ -430,26 +524,26 @@ footer{position:relative;z-index:2;text-align:center;color:#5d6578;font-size:12p
     const body = $("#bonusBody");
     if (!unlocked){
       $("#bonusText").textContent = `За этот рейс вам начислено ${CONFIG.bonusPicks} бонусных полёта. Их можно потратить в любые другие дни.`;
-      body.innerHTML = `<div class="locked"><div class="e">🔒</div><b>Откроется после приземления</b><div class="small-note">29 декабря, когда рейс завершится</div></div>`;
+      body.innerHTML = `<div class="locked"><i class="ph ph-lock-simple" aria-hidden="true"></i><b>Откроется после приземления</b><div class="muted">29 декабря, когда рейс завершится</div></div>`;
       return;
     }
     $("#bonusText").textContent = `На ваш счёт начислено ${CONFIG.bonusPicks} бонусных полёта. Выберите, куда летим дальше. Капитан исполнит.`;
     body.innerHTML = `<div class="coupons">${CONFIG.bonus.map((b,i) =>
-        `<button class="coupon${state.picks.includes(i) ? " sel" : ""}" data-i="${i}"><div class="e">${b.icon}</div><b>${b.title}</b><small>${b.note}</small></button>`).join("")}</div>
-      <div class="small-note" id="pickNote" style="text-align:center;margin-top:12px"></div>
-      <button class="btn" id="sendPicks" style="width:100%;margin-top:10px">Активировать мили</button>`;
+        `<button type="button" class="coupon" aria-pressed="${state.picks.includes(i)}" data-i="${i}"><div class="ico"><i class="ph ph-${esc(b.icon)}" aria-hidden="true"></i></div><i class="ph ph-check-circle tick" aria-hidden="true"></i><b>${esc(b.title)}</b><small>${esc(b.note)}</small></button>`).join("")}</div>
+      <p class="muted" id="pickNote" style="text-align:center;margin-top:14px" aria-live="polite"></p>
+      <button class="btn block" id="sendPicks" type="button" style="margin-top:10px">Активировать мили <i class="ph ph-ticket" aria-hidden="true"></i></button>`;
     const note = () => { $("#pickNote").textContent = `Выбрано ${state.picks.length} из ${CONFIG.bonusPicks}`; };
     note();
     body.querySelectorAll(".coupon").forEach(el => el.onclick = () => {
       const i = +el.dataset.i, k = state.picks.indexOf(i);
       if (k >= 0) state.picks.splice(k,1);
-      else { if (state.picks.length >= CONFIG.bonusPicks){ toast(`Можно выбрать только ${CONFIG.bonusPicks} 🙂`); return; } state.picks.push(i); }
-      el.classList.toggle("sel"); save(); note();
+      else { if (state.picks.length >= CONFIG.bonusPicks){ toast(`Можно выбрать только ${CONFIG.bonusPicks}`); return; } state.picks.push(i); }
+      el.setAttribute("aria-pressed", String(state.picks.includes(i))); save(); note();
     });
     $("#sendPicks").onclick = () => {
       if (state.picks.length < CONFIG.bonusPicks){ toast(`Выберите ещё ${CONFIG.bonusPicks - state.picks.length}`); return; }
-      const list = state.picks.map(i => `${CONFIG.bonus[i].icon} ${CONFIG.bonus[i].title}`).join("\n");
-      burst(); toast("Мили активированы ✈️");
+      const list = state.picks.map(i => `• ${CONFIG.bonus[i].title}`).join("\n");
+      burst(); toast("Мили активированы");
       sendMsg(`🎟 Пассажир ${CONFIG.name} активирует бонусные мили:\n${list}`);
     };
   }
