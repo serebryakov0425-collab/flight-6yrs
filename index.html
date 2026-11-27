@@ -459,7 +459,7 @@ footer{position:relative;z-index:2;text-align:center;color:#6b7488;font-size:13p
   }
   const hash = async s => { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("6yrs:" + s));
     return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join("").slice(0, 24); };
-  // проверяем весь ответ и каждую фразу внутри него («мы встретились на остановке» → «на остановке»)
+  // проверяем весь ответ и каждую фразу внутри него («это было в библиотеке» → «в библиотеке»)
   async function matches(v, hashes){
     const w = v.split(" "), cand = new Set([v, w.join("")]);
     for (let i = 0; i < w.length; i++) for (let j = i+1; j <= Math.min(w.length, i+4); j++) cand.add(w.slice(i,j).join(" "));
